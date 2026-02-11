@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Huawei – Seamless AI Life</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* ---------- core reset ---------- */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    /* ---------- vars ---------- */
+    :root{
+      --red:#d32f2f;
+      --grey:#f5f5f5;
+      --dark:#1a1a1a;
+      --max:1200px;
+    }
+
+    /* ---------- header + nav ---------- */
+    header{
+      position:sticky;top:0;z-index:10;
+      background:#fff;border-bottom:1px solid #e0e0e0;
+    }
+    .head{
+      max-width:var(--max);margin:auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1rem 1.5rem;
+    }
+    .logo{font-size:1.5rem;font-weight:700;color:var(--red);}
+    nav ul{
+      display:flex;gap:2rem;list-style:none;
+    }
+    nav a:hover{color:var(--red)}
+
+    /* ---------- hamburger (pure CSS) ---------- */
+    #toggle{display:none}
+    .hamburger{
+      display:none;flex-direction:column;cursor:pointer;
+      width:24px;height:18px;justify-content:space-between;
+    }
+    .hamburger span{
+      height:3px;background:var(--dark);border-radius:2px;
+      transition:.3s;
+    }
+    @media (max-width:768px){
+      .hamburger{display:flex}
+      nav{
+        position:fixed;top:0;right:-280px;width:260px;height:100%;
+        background:#fff;box-shadow:-2px 0 8px rgba(0,0,0,.15);
+        transition:right .35s;
+        padding:4rem 2rem 2rem;
+      }
+      nav ul{flex-direction:column;gap:1.5rem}
+      #toggle:checked ~ nav{right:0}
+      #toggle:checked + label span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+      #toggle:checked + label span:nth-child(2){opacity:0}
+      #toggle:checked + label span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+    }
+
+    /* ---------- grid sections ---------- */
+    .grid{display:grid;gap:2rem}
+    .hero{
+      min-height:70vh;place-items:center;text-align:center;
+      background:url("https://source.unsplash.com/1600x900/?technology,phone") center/cover no-repeat;
+      color:#fff;
+    }
+    .hero h1{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1rem}
+    .btn{
+      display:inline-block;background:var(--red);color:#fff;
+      padding:.75rem 2rem;border-radius:4px;margin-top:1rem;
+    }
+    .cards{
+      max-width:var(--max);margin:4rem auto;padding:0 1.5rem;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    }
+    .card{
+      background:var(--grey);border-radius:8px;overflow:hidden;
+      display:flex;flex-direction:column;
+    }
+    .card img{height:180px;object-fit:cover}
+    .card div{padding:1.2rem 1rem}
+    footer{
+      background:var(--dark);color:#ccc;text-align:center;
+      padding:2rem 1rem;margin-top:4rem;font-size:.9rem
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head">
+      <div class="logo">
+        <img src="huaweilogo-new.png" alt="huawei logo" style="height: 25px; width: 110px;">
+
+      </div>
+
+      <input type="checkbox" id="toggle">
+      <label for="toggle" class="hamburger">
+        <span></span><span></span><span></span>
+      </label>
+      <nav>
+        <ul>
+          <li><a href="#">Phones</a></li>
+          <li><a href="#">Tablets</a></li>
+          <li><a href="#">Laptops</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid hero">
+      <img src="0431cb1e6688443fb7ec2393605388cf.avif">
+      <div>
+      <h2 style="color:black;"> WHAT'S NEW IN HUAWEI TECH</h2>
+      </div>
+    </section>
+
+    <section class="grid cards">
+      <div class="card">
+        <img src="Huawei-phone-1024x683.webp" alt="Phone">
+        <div>
+          <h3>Pocket Power</h3>
+          <p>Flagship photography and all-day battery wrapped in iconic design.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="huawei-matebook-x-pro-colour-01-02-2x (1).webp" alt="Laptop">
+        <div>
+          <h3>Lightning Performance</h3>
+          <p>Ultra-slim laptops engineered for creatives and professionals on the move.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="photo-1593642702821-c8da6771f0c6.jpg" alt="Audio">
+        <div>
+          <h3>Pure Sound</h3>
+          <p>Hi-Res audio devices that turn every commute into a private concert.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2024 Huawei Device Co., Ltd. All rights reserved.
+  </footer>
+</body>
+</html>
